@@ -1,0 +1,15 @@
+framework:
+  service:
+    virtual-threads-enabled: true
+    validation:
+      enabled: true
+      validate-headers: true
+      validate-correlation-id: true
+    integrity:
+      enabled: false
+      algorithm: SHA256
+    versioning:
+      header-name: X-API-Version
+      default-version: v1
+      supported-versions:
+        - v1
