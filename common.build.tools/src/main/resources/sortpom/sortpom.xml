@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sortpom xmlns="http://ekryd.sortpom.github.io/sortpom-schema/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://ekryd.sortpom.github.io/sortpom-schema/1.0.0 https://raw.githubusercontent.com/Ekryd/sortpom/master/sorter/src/main/resources/META-INF/sortpom-1.0.0.xsd">
+    <predefinedSortOrder>recommended_2008_06</predefinedSortOrder>
+    <sortDependencies>scope,groupId,artifactId</sortDependencies>
+    <sortPlugins>groupId,artifactId</sortPlugins>
+    <sortProperties>true</sortProperties>
+    <sortModules>true</sortModules>
+    <sortExecutions>true</sortExecutions>
+    <nrOfIndentSpace>4</nrOfIndentSpace>
+    <keepBlankLines>true</keepBlankLines>
+    <expandEmptyElements>false</expandEmptyElements>
+    <createBackupFile>false</createBackupFile>
+    <lineSeparator>\n</lineSeparator>
+    <encoding>${project.build.sourceEncoding}</encoding>
+</sortpom>
