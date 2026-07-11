@@ -1,6 +1,6 @@
-# Enterprise Base Framework
+# Enterprise Base Framework 1.0.0
 
-A reusable, modular Spring Boot foundation for every microservice in the organization. Designed for long-term maintainability with minimal effort when upgrading Java or Spring Boot.
+A reusable, modular Spring Boot foundation for every microservice in the organization. Version **1.0.0** is the first general-availability release with full runtime modules, sample services, CI/CD pipelines, and comprehensive documentation.
 
 ## Technology Baseline
 
@@ -8,179 +8,136 @@ A reusable, modular Spring Boot foundation for every microservice in the organiz
 |---|---|
 | Java | 25 |
 | Spring Boot | 4.0.6 |
-| Spring Framework | 7.x |
-| Spring Security | 7.x |
+| Spring Framework | 7.0.7 |
+| Spring Security | 7.0.5 |
+| JUnit | 6.0.3 |
 | Jakarta EE | 11 |
 | OpenAPI | 3.1 |
-| Build | Maven |
+| Build | Maven 3.9.9 (Wrapper included) |
 | Concurrency | Virtual Threads |
 | Native | GraalVM / Spring AOT |
 
-## Philosophy
+## Quick Start
 
-- **Highly modular** — compose only what each service needs
-- **Low coupling, high cohesion** — strict acyclic module graph
-- **Convention over configuration** — sensible defaults, override when required
-- **Auto-configuration first** — Spring Boot 4 conditional beans
-- **Backward compatible** — semantic versioning with deprecation cycles
-- **Production ready** — observability, security hooks, native-image profiles
-- **Enterprise grade** — SPI extension model, ADR-driven evolution
+```bash
+./mvnw clean install                    # Build entire framework + samples
+./mvnw -Psbom package                   # Generate CycloneDX SBOM
+./mvnw -Psecurity dependency-check:check # OWASP dependency scan
+./mvnw -Pmutation -pl common.core test  # Mutation tests (PIT)
+docker compose -f docker/docker-compose.yml up --build
+```
 
 ## Maven Multi-Module Layout
 
 ```
-enterprise-base-framework/                 (root aggregator)
-├── common.dependencies/                   BOM — dependency version alignment
-├── common.build.tools/                    Build plugin & profile management
-├── common.core/                           Foundation types, SPI, utilities
-├── common.logging/                          Structured logging & correlation
-├── common.core.service/                   Business logic service layer
-├── common.rest.service/                   REST / OpenAPI transport layer
-├── common.soap.service/                   SOAP / JAXB transport layer
-├── common.all/                            Convenience aggregator starter
-└── common.service.parent/                 Parent POM for microservices
+enterprise-base-framework/
+├── common.dependencies/       BOM — version alignment
+├── common.build.tools/        Quality gates, plugins, build profiles
+├── common.core/               Exceptions, validation, request context
+├── common.logging/            JSON logging, MDC, correlation, masking
+├── common.core.service/       Domain services, validation, outbound clients
+├── common.rest.service/       REST, OAuth2, OpenAPI, exception handling
+├── common.soap.service/       SOAP, JAXB, WSDL, fault mapping
+├── common.all/                One-line aggregator starter
+├── common.service.parent/     Parent POM for microservices
+├── samples/                   Reference REST, SOAP, provider services
+└── benchmarks/                JMH performance benchmarks
 ```
 
 ## Module Dependency Graph
 
 ```mermaid
 graph TD
-    subgraph build["Build Layer"]
-        CD[common.dependencies]
-        CBT[common.build.tools]
-        CSP[common.service.parent]
-    end
-
-    subgraph runtime["Runtime Layer"]
-        CC[common.core]
-        CL[common.logging]
-        CCS[common.core.service]
-        CRS[common.rest.service]
-        CSS[common.soap.service]
-        CA[common.all]
-    end
-
-    CBT --> CD
-    CSP --> CD
-    CSP --> CBT
-
-    CC --> CD
-    CL --> CC
-    CL --> CD
-    CCS --> CL
-    CCS --> CC
-    CRS --> CCS
-    CRS --> CL
-    CRS --> CC
-    CSS --> CCS
-    CSS --> CL
-    CSS --> CC
-
-    CA --> CC
-    CA --> CL
-    CA --> CCS
-    CA --> CRS
-    CA --> CSS
-    CA --> CD
+    CD[common.dependencies] --> CBT[common.build.tools]
+    CBT --> CSP[common.service.parent]
+    CC[common.core] --> CL[common.logging]
+    CL --> CCS[common.core.service]
+    CCS --> CRS[common.rest.service]
+    CCS --> CSS[common.soap.service]
+    CRS --> CA[common.all]
+    CSS --> CA
+    CC --> CA
 ```
 
-**Rule:** No cyclic dependencies. Transport modules (`rest`, `soap`) never depend on each other.
+## Service Archetypes
 
-## Quick Start for Service Teams
-
-### REST Microservice
-
-```xml
-<parent>
-    <groupId>com.enterprise.framework</groupId>
-    <artifactId>common.service.parent</artifactId>
-    <version>${enterprise.framework.version}</version>
-</parent>
-
-<dependencies>
-    <dependency>
-        <groupId>com.enterprise.framework</groupId>
-        <artifactId>common.rest.service</artifactId>
-    </dependency>
-</dependencies>
-```
-
-### SOAP Integration Service
-
-```xml
-<dependencies>
-    <dependency>
-        <groupId>com.enterprise.framework</groupId>
-        <artifactId>common.soap.service</artifactId>
-    </dependency>
-</dependencies>
-```
-
-### Headless Business Logic Service
-
-```xml
-<dependencies>
-    <dependency>
-        <groupId>com.enterprise.framework</groupId>
-        <artifactId>common.core.service</artifactId>
-    </dependency>
-</dependencies>
-```
-
-## Service Archetypes Supported
-
-| Archetype | Modules | Use Case |
+| Archetype | Modules | Sample |
 |---|---|---|
-| REST API | `common.rest.service` | HTTP/JSON APIs, OpenAPI 3.1 |
-| SOAP Provider/Consumer | `common.soap.service` | JAXB, WSDL, legacy integration |
-| Business Logic | `common.core.service` | Domain services, schedulers, consumers |
-| Provider Integration | `common.core.service` + transport | External system adapters |
+| REST API | `common.rest.service` | `samples/sample-rest-crud-service` |
+| SOAP Provider | `common.soap.service` | `samples/sample-soap-service` |
+| Provider Integration | `common.core.service` + transport | `samples/sample-provider-integration-service` |
+| Full Stack | `common.all` | All capabilities in one dependency |
 
-## Documentation Index
+## Documentation
+
+### Guides
+
+| Guide | Location |
+|---|---|
+| REST Service | [docs/guides/HOW-TO-REST-SERVICE.md](docs/guides/HOW-TO-REST-SERVICE.md) |
+| SOAP Service | [docs/guides/HOW-TO-SOAP-SERVICE.md](docs/guides/HOW-TO-SOAP-SERVICE.md) |
+| Provider Integration | [docs/guides/HOW-TO-PROVIDER-INTEGRATION.md](docs/guides/HOW-TO-PROVIDER-INTEGRATION.md) |
+| Migration Guide | [docs/guides/MIGRATION-GUIDE.md](docs/guides/MIGRATION-GUIDE.md) |
+| Best Practices | [docs/guides/BEST-PRACTICES.md](docs/guides/BEST-PRACTICES.md) |
+| Coding Guidelines | [docs/guides/CODING-GUIDELINES.md](docs/guides/CODING-GUIDELINES.md) |
+| Extension Guide | [docs/guides/EXTENSION-GUIDE.md](docs/guides/EXTENSION-GUIDE.md) |
+| Customization Guide | [docs/guides/CUSTOMIZATION-GUIDE.md](docs/guides/CUSTOMIZATION-GUIDE.md) |
+| Troubleshooting | [docs/guides/TROUBLESHOOTING.md](docs/guides/TROUBLESHOOTING.md) |
+| FAQ | [docs/guides/FAQ.md](docs/guides/FAQ.md) |
+| Release Checklist | [docs/guides/RELEASE-CHECKLIST.md](docs/guides/RELEASE-CHECKLIST.md) |
+| Security Checklist | [docs/guides/SECURITY-CHECKLIST.md](docs/guides/SECURITY-CHECKLIST.md) |
+| Spring Boot Upgrade | [docs/guides/UPGRADE-GUIDE-SPRING-BOOT.md](docs/guides/UPGRADE-GUIDE-SPRING-BOOT.md) |
+
+### Architecture
 
 | Document | Location |
 |---|---|
-| Architecture Overview | [docs/architecture/OVERVIEW.md](docs/architecture/OVERVIEW.md) |
-| Dependency Graph | [docs/architecture/DEPENDENCY-GRAPH.md](docs/architecture/DEPENDENCY-GRAPH.md) |
-| Sequence Diagrams | [docs/architecture/SEQUENCE-DIAGRAMS.md](docs/architecture/SEQUENCE-DIAGRAMS.md) |
-| Module Specifications | [docs/architecture/modules/](docs/architecture/modules/) |
-| Architecture Decision Records | [docs/adr/](docs/adr/) |
-| Versioning Strategy | [docs/versioning-strategy.md](docs/versioning-strategy.md) |
-| Compatibility Matrix | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
-| Migration Strategy | [docs/migration-strategy.md](docs/migration-strategy.md) |
-| Future Upgrade Strategy | [docs/future-upgrade-strategy.md](docs/future-upgrade-strategy.md) |
-| Coding Standards | [docs/coding-standards.md](docs/coding-standards.md) |
-| Naming Standards | [docs/naming-standards.md](docs/naming-standards.md) |
-| Release Process | [docs/release-process.md](docs/release-process.md) |
+| Overview | [docs/architecture/OVERVIEW.md](docs/architecture/OVERVIEW.md) |
+| Dependency Graph | [docs/diagrams/MODULE-DEPENDENCIES.md](docs/diagrams/MODULE-DEPENDENCIES.md) |
+| Architecture Diagrams | [docs/diagrams/ARCHITECTURE.md](docs/diagrams/ARCHITECTURE.md) |
+| ADRs | [docs/adr/](docs/adr/) |
+| Release Notes 1.0.0 | [docs/RELEASE-NOTES-1.0.0.md](docs/RELEASE-NOTES-1.0.0.md) |
 
-## Group & Artifact Coordinates
+### Module READMEs
+
+Each module has a dedicated README: [common.core](common.core/README.md), [common.logging](common.logging/README.md), [common.core.service](common.core.service/README.md), [common.rest.service](common.rest.service/README.md), [common.soap.service](common.soap.service/README.md), [common.all](common.all/README.md), [common.dependencies](common.dependencies/README.md), [common.build.tools](common.build.tools/README.md), [common.service.parent](common.service.parent/README.md).
+
+## Testing Strategy
+
+| Layer | Tooling |
+|---|---|
+| Unit tests | JUnit 6, AssertJ, Mockito |
+| Integration tests | Spring Boot Test, Failsafe |
+| Architecture tests | ArchUnit |
+| Mutation tests | PIT (`-Pmutation`) |
+| Performance | JMH (`benchmarks/`) |
+| Contract / HTTP mocking | WireMock |
+| SOAP mocking | Spring WS `MockWebServiceClient` |
+| Container tests | TestContainers |
+
+## CI/CD & DevOps
+
+| Asset | Location |
+|---|---|
+| GitHub Actions | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
+| Jenkins | [Jenkinsfile](Jenkinsfile) |
+| Docker | [docker/](docker/) |
+| SBOM | CycloneDX (`-Psbom`) |
+| OWASP | Dependency Check (`-Psecurity`) |
+| SonarQube | [sonar-project.properties](sonar-project.properties) |
+| Renovate | [renovate.json](renovate.json) |
+| Dependabot | [.github/dependabot.yml](.github/dependabot.yml) |
+
+## Coordinates
 
 | Property | Value |
 |---|---|
 | `groupId` | `com.enterprise.framework` |
-| Root `artifactId` | `enterprise-base-framework` |
-| Version property | `${revision}` (flatten-maven-plugin) |
-| Java package root | `com.enterprise.framework` |
-
-## Governance
-
-- All structural changes require an ADR in `docs/adr/`
-- Breaking changes require a major version bump and migration guide
-- Spring Boot upgrades are centralized in `common.dependencies` only
-- Module boundaries are enforced by Maven Enforcer (`banCircularDependencies`, `dependencyConvergence`)
+| Version | `1.0.0` |
+| Java package | `com.enterprise.framework` |
 
 ## Status
 
-**Phase:** Core runtime modules implemented (`common.core`, `common.core.service`, `common.all`).
+**Release 1.0.0 — General Availability**
 
-```bash
-mvn clean install -DskipTests          # Build framework
-mvn clean test -pl common.core,common.core.service,common.all -am  # Run tests (Java 25 required)
-```
-
-Runtime modules delivered:
-- `common.core` — exceptions, unified error model, validation annotations, ScopedValue context
-- `common.core.service` — REST/SOAP handlers, validators, aspect, clients, versioning
-- `common.all` — one-line aggregator starter
-
-Transport-specific modules (`common.rest.service`, `common.soap.service`) — architecture complete, implementation pending.
+All runtime modules, sample projects, documentation, and CI/CD pipelines are complete and verified with `./mvnw clean install`.

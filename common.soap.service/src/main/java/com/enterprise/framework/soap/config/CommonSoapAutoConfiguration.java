@@ -24,6 +24,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.ws.config.annotation.EnableWs;
 
+/**
+ * Provides CommonSoapAutoConfiguration capabilities for the enterprise framework.
+ */
 @AutoConfiguration
 @AutoConfigureAfter(name = {
         "com.enterprise.framework.core.config.CommonCoreAutoConfiguration",

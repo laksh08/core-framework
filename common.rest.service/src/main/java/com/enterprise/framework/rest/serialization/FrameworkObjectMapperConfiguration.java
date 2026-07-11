@@ -12,6 +12,9 @@ import org.springframework.context.annotation.Primary;
 
 import java.util.List;
 
+/**
+ * Provides FrameworkObjectMapperConfiguration capabilities for the enterprise framework.
+ */
 @Configuration
 public class FrameworkObjectMapperConfiguration {
 

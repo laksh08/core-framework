@@ -13,7 +13,10 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = AllowedValuesValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface AllowedValues {
+public @/**
+ * Contract for AllowedValues implementations.
+ */
+interface AllowedValues {
 
     String message() default "Value is not in the allowed set";
 

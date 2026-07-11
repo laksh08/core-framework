@@ -11,6 +11,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Provides OpenApiAutoConfiguration capabilities for the enterprise framework.
+ */
 @Configuration
 @ConditionalOnClass(OpenAPI.class)
 @ConditionalOnProperty(prefix = RestProperties.CONFIG_PREFIX + ".openapi", name = "enabled", havingValue = "true", matchIfMissing = true)

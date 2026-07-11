@@ -6,6 +6,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Provides ServiceProperties capabilities for the enterprise framework.
+ */
 @ConfigurationProperties(prefix = "framework.service")
 public class ServiceProperties {
 

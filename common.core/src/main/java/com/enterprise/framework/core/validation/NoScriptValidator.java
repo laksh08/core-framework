@@ -5,6 +5,9 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import java.util.regex.Pattern;
 
+/**
+ * Provides NoScriptValidator capabilities for the enterprise framework.
+ */
 public class NoScriptValidator implements ConstraintValidator<NoScript, String> {
 
     private static final Pattern SCRIPT_PATTERN = Pattern.compile(

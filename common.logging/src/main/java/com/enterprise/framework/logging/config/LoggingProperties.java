@@ -7,6 +7,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Provides LoggingProperties capabilities for the enterprise framework.
+ */
 @ConfigurationProperties(prefix = "logging.framework")
 public class LoggingProperties {
 

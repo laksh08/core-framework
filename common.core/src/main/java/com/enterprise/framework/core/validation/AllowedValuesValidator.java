@@ -7,6 +7,9 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Provides AllowedValuesValidator capabilities for the enterprise framework.
+ */
 public class AllowedValuesValidator implements ConstraintValidator<AllowedValues, String> {
 
     private Set<String> allowed;

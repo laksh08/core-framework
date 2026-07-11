@@ -5,6 +5,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Provides SoapProperties capabilities for the enterprise framework.
+ */
 @ConfigurationProperties(prefix = "soap.framework")
 public class SoapProperties {
 

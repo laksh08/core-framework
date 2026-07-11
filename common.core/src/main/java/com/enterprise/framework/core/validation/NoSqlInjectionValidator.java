@@ -5,6 +5,9 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import java.util.regex.Pattern;
 
+/**
+ * Provides NoSqlInjectionValidator capabilities for the enterprise framework.
+ */
 public class NoSqlInjectionValidator implements ConstraintValidator<NoSqlInjection, String> {
 
     private static final Pattern SQL_INJECTION_PATTERN = Pattern.compile(

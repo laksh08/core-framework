@@ -2,6 +2,9 @@ package com.enterprise.framework.soap.client;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+/**
+ * Provides SoapClientProperties capabilities for the enterprise framework.
+ */
 @ConfigurationProperties(prefix = "soap.framework.client")
 public class SoapClientProperties {
 

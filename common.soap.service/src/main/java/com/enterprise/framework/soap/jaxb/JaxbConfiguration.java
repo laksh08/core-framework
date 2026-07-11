@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 
+/**
+ * Provides JaxbConfiguration capabilities for the enterprise framework.
+ */
 @Configuration
 public class JaxbConfiguration {
 
