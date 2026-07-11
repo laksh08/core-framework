@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://enterprise.example.com/soap/demo"
+           xmlns:tns="http://enterprise.example.com/soap/demo"
+           elementFormDefault="qualified">
+
+    <xs:element name="GetAccountRequest" type="tns:GetAccountRequestType"/>
+    <xs:element name="GetAccountResponse" type="tns:GetAccountResponseType"/>
+
+    <xs:complexType name="GetAccountRequestType">
+        <xs:sequence>
+            <xs:element name="accountId" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="GetAccountResponseType">
+        <xs:sequence>
+            <xs:element name="accountId" type="xs:string"/>
+            <xs:element name="status" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

@@ -15,7 +15,7 @@
     <packaging>jar</packaging>
 
     <name>Enterprise Framework :: All</name>
-    <description>Convenience aggregator importing core and core.service auto-configurations</description>
+    <description>Convenience aggregator importing all framework auto-configurations</description>
 
     <dependencies>
         <dependency>
@@ -24,7 +24,19 @@
         </dependency>
         <dependency>
             <groupId>com.enterprise.framework</groupId>
+            <artifactId>common.logging</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.enterprise.framework</groupId>
             <artifactId>common.core.service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.enterprise.framework</groupId>
+            <artifactId>common.rest.service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.enterprise.framework</groupId>
+            <artifactId>common.soap.service</artifactId>
         </dependency>
 
         <dependency>

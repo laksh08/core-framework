@@ -1,0 +1,22 @@
+framework:
+  rest:
+    virtual-threads-enabled: true
+    request-logging-enabled: false
+    security:
+      enabled: true
+      principal-claim: sub
+      tenant-claim: tenant_id
+      roles-claim: roles
+      authorities-claim: authorities
+      scopes-claim: scope
+      permit-all-paths:
+        - /actuator/health
+        - /actuator/health/**
+        - /v3/api-docs
+        - /v3/api-docs/**
+        - /swagger-ui.html
+        - /swagger-ui/**
+    openapi:
+      enabled: true
+      title: Enterprise API
+      version: v1

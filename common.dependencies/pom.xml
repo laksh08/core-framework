@@ -36,6 +36,7 @@
         <jakarta.validation.version>3.1.0</jakarta.validation.version>
         <jakarta.xml.bind.version>4.0.2</jakarta.xml.bind.version>
         <jaxb.runtime.version>4.0.5</jaxb.runtime.version>
+        <jaxb.maven.plugin.version>4.0.8</jaxb.maven.plugin.version>
 
         <!-- ============================================================ -->
         <!-- Spring platform                                               -->
@@ -584,6 +585,11 @@
                     <groupId>org.graalvm.buildtools</groupId>
                     <artifactId>native-maven-plugin</artifactId>
                     <version>${native.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.jvnet.jaxb</groupId>
+                    <artifactId>jaxb-maven-plugin</artifactId>
+                    <version>${jaxb.maven.plugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>

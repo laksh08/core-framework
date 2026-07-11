@@ -1,0 +1,17 @@
+logging:
+  framework:
+    enabled: true
+    json-logging-enabled: true
+    correlation-header: X-Correlation-Id
+    service-name: ${spring.application.name:unknown-service}
+    masking:
+      enabled: true
+      visible-suffix-length: 4
+      mask-character: "*"
+    mdc:
+      trace-id-enabled: true
+      span-id-enabled: true
+      correlation-id-enabled: true
+    actuator:
+      restrict-loggers-endpoint: true
+      loggers-admin-role: BASE_ADMIN
