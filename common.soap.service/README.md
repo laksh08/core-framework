@@ -68,3 +68,21 @@ soap:
 ## Auto-Configuration
 
 `CommonSoapAutoConfiguration` + `SoapWebServiceConfiguration`
+
+## Testing
+
+```bash
+./mvnw -pl common.soap.service test
+```
+
+| Test | Purpose |
+|---|---|
+| `SoapArchitectureTest` | No REST dependency (ArchUnit) |
+| `SoapFaultBuilderTest` | Fault envelope construction |
+| `DefaultSoapFaultMapperTest` | Exception mapping |
+| `PayloadPrefixInterceptorTest` | Namespace stripping |
+| `SoapPropertiesTest` | Configuration defaults |
+
+## Related docs
+
+- [HOW-TO-SOAP-SERVICE.md](../docs/guides/HOW-TO-SOAP-SERVICE.md)

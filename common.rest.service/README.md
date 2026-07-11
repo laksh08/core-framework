@@ -47,6 +47,23 @@ framework:
 
 See `src/test/java/.../example/ExampleRestApplication.java` for a minimal REST controller with unified error handling.
 
+## Testing
+
+```bash
+./mvnw -pl common.rest.service test
+```
+
+| Test | Purpose |
+|---|---|
+| `RestArchitectureTest` | No SOAP dependency (ArchUnit) |
+| `GlobalRestExceptionHandlerTest` | Unified error envelope |
+| `FrameworkJwtAuthenticationConverterTest` | JWT claim mapping |
+| `ApiResponseTest` / `PageResponseTest` | API models |
+
+## Related docs
+
+- [HOW-TO-REST-SERVICE.md](../docs/guides/HOW-TO-REST-SERVICE.md)
+
 ## SPI
 
 - `RestExceptionHandlerContributor` — extend global exception handler

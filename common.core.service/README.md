@@ -79,10 +79,18 @@ When `Content-Type: application/soap+xml`, errors return:
 </dependency>
 ```
 
-## Example Application
-
-See `src/test/java/.../example/ExampleApplication.java` and run integration tests:
+## Testing
 
 ```bash
-mvn -pl common.core.service test
+./mvnw -pl common.core.service test
 ```
+
+| Test | Purpose |
+|---|---|
+| `HeaderValidatorTest` | Correlation ID validation |
+| `MessageIntegrityVerifierTest` | Hash/HMAC verification |
+| `CommonCoreServiceAutoConfigurationTest` | Service bean wiring |
+
+## Related docs
+
+- [HOW-TO-PROVIDER-INTEGRATION.md](../docs/guides/HOW-TO-PROVIDER-INTEGRATION.md)

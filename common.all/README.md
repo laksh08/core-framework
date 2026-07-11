@@ -30,3 +30,11 @@ Imports:
 | REST-only microservice | `common.rest.service` + `common.core.service` + `common.logging` |
 | SOAP-only microservice | `common.soap.service` + `common.core.service` + `common.logging` |
 | Headless worker | `common.core` + `common.core.service` + `common.logging` |
+
+## Testing
+
+```bash
+./mvnw -pl common.all test
+```
+
+`FrameworkAllAutoConfigurationTest` verifies the aggregator auto-configuration loads without conflict.

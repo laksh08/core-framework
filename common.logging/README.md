@@ -44,3 +44,22 @@ Implement `CorrelationIdContributor` to add custom MDC keys at request start.
 ## Auto-Configuration
 
 `CommonLoggingAutoConfiguration` — registered via `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`
+
+## Testing
+
+```bash
+./mvnw -pl common.logging test
+```
+
+| Test | Purpose |
+|---|---|
+| `LoggingArchitectureTest` | ArchUnit package rules |
+| `CorrelationIdFilterTest` | Servlet filter behavior |
+| `SensitiveFieldMaskerTest` | PII masking |
+| `MdcManagerTest` | MDC lifecycle |
+| `CommonLoggingAutoConfigurationTest` | Auto-config wiring |
+
+## Related docs
+
+- [Best practices](../docs/guides/BEST-PRACTICES.md)
+- [Troubleshooting](../docs/guides/TROUBLESHOOTING.md)

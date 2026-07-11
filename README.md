@@ -97,6 +97,7 @@ graph TD
 | Architecture Diagrams | [docs/diagrams/ARCHITECTURE.md](docs/diagrams/ARCHITECTURE.md) |
 | ADRs | [docs/adr/](docs/adr/) |
 | Release Notes 1.0.0 | [docs/RELEASE-NOTES-1.0.0.md](docs/RELEASE-NOTES-1.0.0.md) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
 
 ### Module READMEs
 

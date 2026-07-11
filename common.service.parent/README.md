@@ -8,7 +8,7 @@ Parent POM inherited by every organizational microservice.
 <parent>
     <groupId>com.enterprise.framework</groupId>
     <artifactId>common.service.parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 </parent>
 
 <artifactId>payment-service</artifactId>

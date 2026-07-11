@@ -65,3 +65,22 @@ framework:
     <artifactId>common.core</artifactId>
 </dependency>
 ```
+
+## Testing
+
+```bash
+./mvnw -pl common.core test
+```
+
+| Test | Purpose |
+|---|---|
+| `FrameworkArchitectureTest` | ArchUnit module rules |
+| `FrameworkExceptionsTest` | Exception hierarchy |
+| `ValidationAnnotationsTest` | Custom validators |
+| `RequestContextTest` | ScopedValue context |
+| `UnifiedErrorResponseMapperTest` | Error mapping |
+
+## Related docs
+
+- [Architecture overview](../docs/architecture/OVERVIEW.md)
+- [Extension guide](../docs/guides/EXTENSION-GUIDE.md)
