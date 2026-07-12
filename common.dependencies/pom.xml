@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.6</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.enterprise.framework</groupId>
+    <artifactId>common.dependencies</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+
+    <name>Enterprise Framework :: Dependencies BOM</name>
+    <description>Centralized dependency and plugin version alignment for all enterprise microservices</description>
+
+    <properties>
+        <!-- ============================================================ -->
+        <!-- Framework identity                                            -->
+        <!-- ============================================================ -->
+        <revision>1.0.0-SNAPSHOT</revision>
+        <enterprise.framework.version>${revision}</enterprise.framework.version>
+
+        <!-- ============================================================ -->
+        <!-- Java / Jakarta EE                                             -->
+        <!-- ============================================================ -->
+        <java.version>25</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <jakarta-ee.version>11</jakarta-ee.version>
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+        <jakarta.validation.version>3.1.0</jakarta.validation.version>
+        <jakarta.xml.bind.version>4.0.2</jakarta.xml.bind.version>
+        <jaxb.runtime.version>4.0.5</jaxb.runtime.version>
+
+        <!-- ============================================================ -->
+        <!-- Spring platform                                               -->
+        <!-- ============================================================ -->
+        <spring-boot.version>4.0.6</spring-boot.version>
+        <spring-framework.version>7.0.7</spring-framework.version>
+        <spring-security.version>7.0.5</spring-security.version>
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <spring-modulith.version>2.0.6</spring-modulith.version>
+
+        <!-- ============================================================ -->
+        <!-- API documentation                                             -->
+        <!-- ============================================================ -->
+        <openapi.spec.version>3.1</openapi.spec.version>
+        <springdoc.version>3.0.3</springdoc.version>
+        <swagger-core.version>2.2.47</swagger-core.version>
+
+        <!-- ============================================================ -->
+        <!-- Serialization (managed by Spring Boot 4 — Jackson 3 primary)  -->
+        <!-- ============================================================ -->
+        <jackson-bom.version>3.1.2</jackson-bom.version>
+        <jackson-2-bom.version>2.21.2</jackson-2-bom.version>
+
+        <!-- ============================================================ -->
+        <!-- Logging                                                         -->
+        <!-- ============================================================ -->
+        <logback.version>1.5.18</logback.version>
+        <slf4j.version>2.0.17</slf4j.version>
+        <logstash-logback-encoder.version>8.1</logstash-logback-encoder.version>
+
+        <!-- ============================================================ -->
+        <!-- Observability                                                   -->
+        <!-- ============================================================ -->
+        <micrometer.version>1.6.5</micrometer.version>
+        <micrometer-tracing.version>1.6.5</micrometer-tracing.version>
+        <opentelemetry.version>1.49.0</opentelemetry.version>
+        <opentelemetry-instrumentation.version>2.15.0</opentelemetry-instrumentation.version>
+
+        <!-- ============================================================ -->
+        <!-- Validation / mapping / boilerplate                            -->
+        <!-- ============================================================ -->
+        <hibernate-validator.version>8.0.2.Final</hibernate-validator.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <lombok.version>1.18.38</lombok.version>
+
+        <!-- ============================================================ -->
+        <!-- Apache Commons                                                  -->
+        <!-- ============================================================ -->
+        <commons-lang3.version>3.18.0</commons-lang3.version>
+        <commons-io.version>2.19.0</commons-io.version>
+        <commons-codec.version>1.18.0</commons-codec.version>
+        <commons-collections4.version>4.5.0</commons-collections4.version>
+        <commons-text.version>1.13.1</commons-text.version>
+        <commons-compress.version>1.27.1</commons-compress.version>
+
+        <!-- ============================================================ -->
+        <!-- Database / migration                                            -->
+        <!-- ============================================================ -->
+        <hikaricp.version>6.3.0</hikaricp.version>
+        <flyway.version>11.8.2</flyway.version>
+        <liquibase.version>4.31.1</liquibase.version>
+        <oracle.jdbc.version>23.7.0.25.01</oracle.jdbc.version>
+        <mysql.connector.version>9.3.0</mysql.connector.version>
+        <mssql.jdbc.version>12.10.0.jre11</mssql.jdbc.version>
+        <db2.jdbc.version>12.1.0.0</db2.jdbc.version>
+
+        <!-- ============================================================ -->
+        <!-- Testing                                                         -->
+        <!-- ============================================================ -->
+        <junit-jupiter.version>5.12.2</junit-jupiter.version>
+        <mockito.version>5.17.0</mockito.version>
+        <assertj.version>3.27.3</assertj.version>
+        <archunit.version>1.4.2</archunit.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <wiremock.version>3.13.1</wiremock.version>
+        <awaitility.version>4.3.0</awaitility.version>
+
+        <!-- ============================================================ -->
+        <!-- Maven plugins                                                   -->
+        <!-- ============================================================ -->
+        <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+        <maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
+        <maven.failsafe.plugin.version>3.5.3</maven.failsafe.plugin.version>
+        <flatten.maven.plugin.version>1.7.0</flatten.maven.plugin.version>
+        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
+        <versions.maven.plugin.version>2.18.0</versions.maven.plugin.version>
+        <maven.dependency.plugin.version>3.8.1</maven.dependency.plugin.version>
+        <maven.javadoc.plugin.version>3.11.2</maven.javadoc.plugin.version>
+        <maven.source.plugin.version>3.3.1</maven.source.plugin.version>
+        <maven.jar.plugin.version>3.4.2</maven.jar.plugin.version>
+        <jacoco.maven.plugin.version>0.8.13</jacoco.maven.plugin.version>
+        <maven.pmd.plugin.version>3.26.0</maven.pmd.plugin.version>
+        <pmd.version>7.14.0</pmd.version>
+        <spotbugs.maven.plugin.version>4.8.6.6</spotbugs.maven.plugin.version>
+        <spotbugs.version>4.9.3</spotbugs.version>
+        <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
+        <checkstyle.version>10.23.1</checkstyle.version>
+        <formatter.maven.plugin.version>2.24.1</formatter.maven.plugin.version>
+        <sortpom.maven.plugin.version>4.0.0</sortpom.maven.plugin.version>
+        <duplicate.finder.maven.plugin.version>2.0.1</duplicate.finder.maven.plugin.version>
+        <build.helper.maven.plugin.version>3.6.0</build.helper.maven.plugin.version>
+        <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
+        <maven.antrun.plugin.version>3.1.0</maven.antrun.plugin.version>
+        <spring-boot.maven.plugin.version>${spring-boot.version}</spring-boot.maven.plugin.version>
+        <native.maven.plugin.version>0.10.6</native.maven.plugin.version>
+
+        <!-- ============================================================ -->
+        <!-- Quality gate thresholds (documentation)                         -->
+        <!-- Fail: High / Critical / Medium — ignore Low / warnings          -->
+        <!-- ============================================================ -->
+        <quality.pmd.minimum.priority>3</quality.pmd.minimum.priority>
+        <quality.spotbugs.threshold>Medium</quality.spotbugs.threshold>
+        <quality.checkstyle.fails.on.warning>false</quality.checkstyle.fails.on.warning>
+        <quality.jacoco.line.coverage.minimum>0.00</quality.jacoco.line.coverage.minimum>
+
+        <!-- POM-only BOM module — skip quality plugins -->
+        <enterprise.quality.skip>true</enterprise.quality.skip>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ======================================================== -->
+            <!-- Spring Cloud BOM                                          -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Jackson BOMs managed by spring-boot-dependencies        -->
+            <!-- jackson-bom (tools.jackson 3.x) + jackson-2-bom (2.x)   -->
+            <!-- ======================================================== -->
+
+            <!-- ======================================================== -->
+            <!-- OpenTelemetry BOMs                                        -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>io.opentelemetry</groupId>
+                <artifactId>opentelemetry-bom</artifactId>
+                <version>${opentelemetry.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.opentelemetry.instrumentation</groupId>
+                <artifactId>opentelemetry-instrumentation-bom</artifactId>
+                <version>${opentelemetry-instrumentation.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Testcontainers BOM                                        -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${testcontainers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Spring Modulith BOM                                       -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.springframework.modulith</groupId>
+                <artifactId>spring-modulith-bom</artifactId>
+                <version>${spring-modulith.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Springdoc OpenAPI BOM                                     -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-bom</artifactId>
+                <version>${springdoc.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Internal framework modules (future runtime modules)         -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.core</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.logging</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.core.service</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.rest.service</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.soap.service</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise.framework</groupId>
+                <artifactId>common.all</artifactId>
+                <version>${enterprise.framework.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- JAXB / XML                                                  -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>${jakarta.xml.bind.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb.runtime.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Logging                                                       -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>net.logstash.logback</groupId>
+                <artifactId>logstash-logback-encoder</artifactId>
+                <version>${logstash-logback-encoder.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>${logback.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-core</artifactId>
+                <version>${logback.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Validation / mapping                                        -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${hibernate-validator.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Apache Commons                                                -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${commons-codec.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${commons-collections4.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-text</artifactId>
+                <version>${commons-text.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- JDBC drivers                                                  -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>com.oracle.database.jdbc</groupId>
+                <artifactId>ojdbc11</artifactId>
+                <version>${oracle.jdbc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${mysql.connector.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.microsoft.sqlserver</groupId>
+                <artifactId>mssql-jdbc</artifactId>
+                <version>${mssql.jdbc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.ibm.db2</groupId>
+                <artifactId>jcc</artifactId>
+                <version>${db2.jdbc.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Connection pool / migration                                   -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>com.zaxxer</groupId>
+                <artifactId>HikariCP</artifactId>
+                <version>${hikaricp.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-core</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-database-oracle</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-database-mysql</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-database-sqlserver</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-database-db2</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.liquibase</groupId>
+                <artifactId>liquibase-core</artifactId>
+                <version>${liquibase.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Testing libraries                                           -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit-jupiter.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-junit-jupiter</artifactId>
+                <version>${mockito.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>${assertj.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.wiremock</groupId>
+                <artifactId>wiremock-standalone</artifactId>
+                <version>${wiremock.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.awaitility</groupId>
+                <artifactId>awaitility</artifactId>
+                <version>${awaitility.version}</version>
+            </dependency>
+
+            <!-- ======================================================== -->
+            <!-- Micrometer (explicit pins for non-Boot consumers)           -->
+            <!-- ======================================================== -->
+            <dependency>
+                <groupId>io.micrometer</groupId>
+                <artifactId>micrometer-core</artifactId>
+                <version>${micrometer.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.micrometer</groupId>
+                <artifactId>micrometer-registry-prometheus</artifactId>
+                <version>${micrometer.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.micrometer</groupId>
+                <artifactId>micrometer-tracing-bridge-otel</artifactId>
+                <version>${micrometer-tracing.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven.compiler.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${maven.failsafe.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>${flatten.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>${maven.enforcer.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>versions-maven-plugin</artifactId>
+                    <version>${versions.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${maven.dependency.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>${maven.javadoc.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>${maven.source.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${maven.jar.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-pmd-plugin</artifactId>
+                    <version>${maven.pmd.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.spotbugs</groupId>
+                    <artifactId>spotbugs-maven-plugin</artifactId>
+                    <version>${spotbugs.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-checkstyle-plugin</artifactId>
+                    <version>${maven.checkstyle.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>net.revelc.code.formatter</groupId>
+                    <artifactId>formatter-maven-plugin</artifactId>
+                    <version>${formatter.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.ekryd.sortpom</groupId>
+                    <artifactId>sortpom-maven-plugin</artifactId>
+                    <version>${sortpom.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.basepom.maven</groupId>
+                    <artifactId>duplicate-finder-maven-plugin</artifactId>
+                    <version>${duplicate.finder.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>build-helper-maven-plugin</artifactId>
+                    <version>${build.helper.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven.resources.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>${maven.antrun.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.maven.plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.graalvm.buildtools</groupId>
+                    <artifactId>native-maven-plugin</artifactId>
+                    <version>${native.maven.plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>

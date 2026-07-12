@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<suppressions>
+    <!-- Generated sources -->
+    <suppress checks=".*" files="[/\\]target[/\\]generated-sources[/\\].*"/>
+    <suppress checks=".*" files="[/\\]target[/\\]generated-test-sources[/\\].*"/>
+    <suppress checks=".*" files="[/\\].*-flattened\.pom\.xml"/>
+
+    <!-- MapStruct / Lombok generated -->
+    <suppress checks=".*" files=".*MapperImpl\.java"/>
+    <suppress checks=".*" files=".*_\.java"/>
+
+    <!-- Test fixtures may use wider visibility -->
+    <suppress checks="VisibilityModifier" files=".*Test\.java"/>
+    <suppress checks="VisibilityModifier" files=".*IT\.java"/>
+    <suppress checks="VisibilityModifier" files="[/\\]src[/\\]test[/\\].*"/>
+
+    <!-- Package-info -->
+    <suppress checks="HideUtilityClassConstructor" files="package-info\.java"/>
+</suppressions>

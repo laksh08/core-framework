@@ -171,6 +171,14 @@ graph TD
 
 ## Status
 
-**Phase:** Architecture — implementation not yet started.
+**Phase:** Build system implemented (`common.dependencies`, `common.build.tools`, `common.service.parent`).
 
-See module-level `STRUCTURE.md` files for the planned physical folder layout per module.
+```bash
+mvn clean install          # Build and publish framework POMs to local repo
+mvn clean verify -Pci      # CI profile with enforcer + duplicate finder
+mvn -Pformat formatter:format sortpom:sort  # Format code and sort POMs
+```
+
+Runtime modules (`common.core`, etc.) — architecture complete, implementation pending.
+
+See module-level `STRUCTURE.md` files and `common.build.tools/README.md` for the complete plugin reference.
