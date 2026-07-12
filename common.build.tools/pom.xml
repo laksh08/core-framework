@@ -89,9 +89,6 @@
                             <exclude>**/*IT.java</exclude>
                             <exclude>**/*IntegrationTest.java</exclude>
                         </excludes>
-                        <systemPropertyVariables>
-                            <java.util.logging.manager>org.apache.logging.log4j.jul.LogManager</java.util.logging.manager>
-                        </systemPropertyVariables>
                     </configuration>
                 </plugin>
                 <plugin>

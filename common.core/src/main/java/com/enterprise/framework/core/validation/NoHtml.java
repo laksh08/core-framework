@@ -13,7 +13,10 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = NoHtmlValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface NoHtml {
+public @/**
+ * Contract for NoHtml implementations.
+ */
+interface NoHtml {
 
     String message() default "HTML content is not allowed";
 

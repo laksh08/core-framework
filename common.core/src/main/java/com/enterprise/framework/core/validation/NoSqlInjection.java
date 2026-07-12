@@ -13,7 +13,10 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = NoSqlInjectionValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface NoSqlInjection {
+public @/**
+ * Contract for NoSqlInjection implementations.
+ */
+interface NoSqlInjection {
 
     String message() default "SQL injection patterns are not allowed";
 

@@ -14,6 +14,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * Provides RequestLoggingFilter capabilities for the enterprise framework.
+ */
 @Component
 @ConditionalOnProperty(prefix = "framework.rest", name = "request-logging-enabled", havingValue = "true")
 public class RequestLoggingFilter extends OncePerRequestFilter {

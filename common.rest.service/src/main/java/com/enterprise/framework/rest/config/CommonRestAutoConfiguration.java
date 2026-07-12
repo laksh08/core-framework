@@ -23,6 +23,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
+/**
+ * Provides CommonRestAutoConfiguration capabilities for the enterprise framework.
+ */
 @AutoConfiguration
 @AutoConfigureAfter(name = {
         "com.enterprise.framework.core.config.CommonCoreAutoConfiguration",

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.enterprise.framework</groupId>
+        <artifactId>enterprise-base-framework</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>enterprise-framework-samples</artifactId>
+    <packaging>pom</packaging>
+
+    <name>Enterprise Framework :: Samples</name>
+    <description>Reference microservice implementations for REST, SOAP, and provider integration</description>
+
+    <properties>
+        <enterprise.quality.skip>true</enterprise.quality.skip>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>unpack-enterprise-build-config</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <modules>
+        <module>sample-rest-crud-service</module>
+        <module>sample-soap-service</module>
+        <module>sample-provider-integration-service</module>
+    </modules>
+
+</project>

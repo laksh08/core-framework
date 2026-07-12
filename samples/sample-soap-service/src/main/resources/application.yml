@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: sample-soap-service
+  webservices:
+    path: /ws
+
+soap:
+  framework:
+    enabled: true
+    wsdl:
+      enabled: true
+      location: /ws/accounts.wsdl
+
+logging:
+  framework:
+    service-name: sample-soap-service
+
+server:
+  port: 8082

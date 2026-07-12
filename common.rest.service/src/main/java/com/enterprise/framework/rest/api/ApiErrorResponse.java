@@ -5,6 +5,9 @@ import com.enterprise.framework.core.model.UnifiedErrorResponse;
 
 import java.util.List;
 
+/**
+ * Immutable value object ApiErrorResponse.
+ */
 public record ApiErrorResponse(ReturnStatus returnStatus) {
 
     public static ApiErrorResponse from(UnifiedErrorResponse response) {

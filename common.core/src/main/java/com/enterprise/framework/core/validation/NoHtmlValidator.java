@@ -5,6 +5,9 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import java.util.regex.Pattern;
 
+/**
+ * Provides NoHtmlValidator capabilities for the enterprise framework.
+ */
 public class NoHtmlValidator implements ConstraintValidator<NoHtml, String> {
 
     private static final Pattern HTML_PATTERN = Pattern.compile("<[^>]+>");

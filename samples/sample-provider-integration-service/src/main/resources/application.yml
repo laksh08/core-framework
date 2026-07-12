@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: sample-provider-integration-service
+
+provider:
+  credit:
+    base-url: http://localhost:9090
+
+logging:
+  framework:
+    service-name: sample-provider-integration-service
+
+server:
+  port: 8083

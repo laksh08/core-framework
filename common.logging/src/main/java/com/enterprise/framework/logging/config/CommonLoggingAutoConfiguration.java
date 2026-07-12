@@ -26,6 +26,9 @@ import org.springframework.core.Ordered;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Provides CommonLoggingAutoConfiguration capabilities for the enterprise framework.
+ */
 @AutoConfiguration
 @AutoConfigureAfter(name = "com.enterprise.framework.core.config.CommonCoreAutoConfiguration")
 @EnableConfigurationProperties(LoggingProperties.class)

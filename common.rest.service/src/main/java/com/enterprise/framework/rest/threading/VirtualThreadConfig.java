@@ -8,6 +8,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.AsyncTaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
+/**
+ * Provides VirtualThreadConfig capabilities for the enterprise framework.
+ */
 @Configuration
 @ConditionalOnProperty(prefix = "framework.rest", name = "virtual-threads-enabled", havingValue = "true", matchIfMissing = true)
 public class VirtualThreadConfig {

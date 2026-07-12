@@ -13,7 +13,10 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = NoScriptValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface NoScript {
+public @/**
+ * Contract for NoScript implementations.
+ */
+interface NoScript {
 
     String message() default "Script content is not allowed";
 

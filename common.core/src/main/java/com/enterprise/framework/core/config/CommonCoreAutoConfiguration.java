@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Bean;
 
 import java.time.Clock;
 
+/**
+ * Provides CommonCoreAutoConfiguration capabilities for the enterprise framework.
+ */
 @AutoConfiguration
 @EnableConfigurationProperties(CoreProperties.class)
 public class CommonCoreAutoConfiguration {

@@ -2,6 +2,9 @@ package com.enterprise.framework.rest.api;
 
 import java.util.List;
 
+/**
+ * Immutable value object PageResponse.
+ */
 public record PageResponse<T>(List<T> content, int page, int size, long totalElements, int totalPages) {
 
     public static <T> PageResponse<T> of(List<T> content, int page, int size, long totalElements) {

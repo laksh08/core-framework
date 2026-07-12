@@ -352,7 +352,7 @@ All version properties are defined in `common.dependencies`. Key build propertie
 
 | Property | Default | Description |
 |---|---|---|
-| `revision` | `1.0.0-SNAPSHOT` | Framework version (CI-friendly) |
+| `revision` | `1.0.0` | Framework version (CI-friendly) |
 | `java.version` | `25` | Java release |
 | `enterprise.quality.skip` | `false` (services) | Skip quality plugins |
 | `quality.pmd.minimum.priority` | `3` | PMD fail threshold |
@@ -368,7 +368,7 @@ All version properties are defined in `common.dependencies`. Key build propertie
 <parent>
     <groupId>com.enterprise.framework</groupId>
     <artifactId>common.service.parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 </parent>
 
 <artifactId>order-service</artifactId>

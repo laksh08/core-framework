@@ -9,6 +9,9 @@ import org.springframework.ws.server.EndpointInterceptor;
 
 import java.util.List;
 
+/**
+ * Provides SoapWebServiceConfiguration capabilities for the enterprise framework.
+ */
 @Configuration
 public class SoapWebServiceConfiguration implements WsConfigurer {
 

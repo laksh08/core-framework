@@ -9,6 +9,9 @@ import org.springframework.web.client.RestTemplate;
 
 import java.time.Duration;
 
+/**
+ * Provides FrameworkRestClientConfiguration capabilities for the enterprise framework.
+ */
 @Configuration
 public class FrameworkRestClientConfiguration {
 
