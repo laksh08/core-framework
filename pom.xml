@@ -17,7 +17,10 @@
         <module>common.dependencies</module>
         <module>common.build.tools</module>
         <module>common.core</module>
+        <module>common.logging</module>
         <module>common.core.service</module>
+        <module>common.rest.service</module>
+        <module>common.soap.service</module>
         <module>common.all</module>
         <module>common.service.parent</module>
     </modules>

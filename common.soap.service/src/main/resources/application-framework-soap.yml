@@ -1,0 +1,18 @@
+soap:
+  framework:
+    enabled: true
+    servlet-mapping: /ws/*
+    wsdl:
+      enabled: true
+      location: /ws/demo.wsdl
+    logging:
+      enabled: true
+      mask-payload: true
+    response:
+      strip-namespaces: true
+      payload-prefix: ""
+    jaxb-packages:
+      - com.enterprise.framework.soap.generated.demo
+    client:
+      connect-timeout-ms: 5000
+      read-timeout-ms: 30000

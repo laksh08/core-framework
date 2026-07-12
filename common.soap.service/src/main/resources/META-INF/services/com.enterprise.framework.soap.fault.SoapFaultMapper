@@ -1,0 +1,2 @@
+com.enterprise.framework.soap.fault.SoapFaultMapper
+com.enterprise.framework.soap.jaxb.JaxbContextFactory

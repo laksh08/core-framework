@@ -1,6 +1,6 @@
 # common.all
 
-Convenience aggregator — one dependency imports `common.core` + `common.core.service` and all auto-configurations.
+Convenience aggregator — one dependency imports all framework modules and auto-configurations.
 
 ## Usage
 
@@ -16,15 +16,17 @@ Convenience aggregator — one dependency imports `common.core` + `common.core.s
 Imports:
 
 - `CommonCoreAutoConfiguration`
+- `CommonLoggingAutoConfiguration`
 - `CommonCoreServiceAutoConfiguration`
+- `CommonRestAutoConfiguration`
+- `CommonSoapAutoConfiguration`
 - `FrameworkAllAutoConfiguration`
-
-Registered via `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
 
 ## When to Use
 
 | Scenario | Dependency |
 |---|---|
-| Full framework (recommended for new services) | `common.all` |
-| Headless worker (no web) | `common.core` only |
-| Custom transport selection | `common.core` + `common.core.service` |
+| Full stack (REST + SOAP + logging) | `common.all` |
+| REST-only microservice | `common.rest.service` + `common.core.service` + `common.logging` |
+| SOAP-only microservice | `common.soap.service` + `common.core.service` + `common.logging` |
+| Headless worker | `common.core` + `common.core.service` + `common.logging` |
