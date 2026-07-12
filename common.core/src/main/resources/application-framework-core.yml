@@ -1,0 +1,4 @@
+framework:
+  core:
+    default-api-version: v1
+    virtual-threads-enabled: true

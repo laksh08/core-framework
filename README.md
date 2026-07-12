@@ -171,14 +171,16 @@ graph TD
 
 ## Status
 
-**Phase:** Build system implemented (`common.dependencies`, `common.build.tools`, `common.service.parent`).
+**Phase:** Core runtime modules implemented (`common.core`, `common.core.service`, `common.all`).
 
 ```bash
-mvn clean install          # Build and publish framework POMs to local repo
-mvn clean verify -Pci      # CI profile with enforcer + duplicate finder
-mvn -Pformat formatter:format sortpom:sort  # Format code and sort POMs
+mvn clean install -DskipTests          # Build framework
+mvn clean test -pl common.core,common.core.service,common.all -am  # Run tests (Java 25 required)
 ```
 
-Runtime modules (`common.core`, etc.) — architecture complete, implementation pending.
+Runtime modules delivered:
+- `common.core` — exceptions, unified error model, validation annotations, ScopedValue context
+- `common.core.service` — REST/SOAP handlers, validators, aspect, clients, versioning
+- `common.all` — one-line aggregator starter
 
-See module-level `STRUCTURE.md` files and `common.build.tools/README.md` for the complete plugin reference.
+Transport-specific modules (`common.rest.service`, `common.soap.service`) — architecture complete, implementation pending.
